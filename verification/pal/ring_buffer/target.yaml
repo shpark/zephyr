@@ -1,0 +1,13 @@
+# Seed target: shows the layout. See ../README.md.
+board: [qemu_cortex_m3, qemu_x86_64]
+app: tests/lib/ringbuffer
+flags_from: tests/lib/ringbuffer/src/main.c
+sources: [verification/pal/ring_buffer/ring_buffer.c]
+functions: [rb_idx_advance, rb_load_acquire, rb_load_relaxed, ring_buf_size_get]
+trusted: {}
+mutants:
+  - name: size-forgets-doubled-index-range
+    file: include/zephyr/sys/ring_buffer.h
+    old: "occ += 2U * rb->size;"
+    new: "occ += rb->size;"
+    kills: ring_buf_size_get

@@ -14,6 +14,7 @@
 #include <string.h>
 
 #include <zephyr/sys/util.h>
+#include <zephyr/verification/pal_annot.h>
 #include <zephyr/toolchain.h>
 #include <zephyr/sys/__assert.h>
 
@@ -67,7 +68,7 @@ typedef uint16_t ring_buf_size_t;
  */
 struct ring_buf {
 	/** @cond INTERNAL_HIDDEN */
-	uint8_t *buffer;
+	PAL_ARRAY uint8_t *buffer;
 	ring_buf_size_t size;
 	ring_buf_idx_t read_idx;
 	ring_buf_idx_t write_idx;
@@ -77,6 +78,10 @@ struct ring_buf {
 #endif /* CONFIG_RING_BUFFER */
 	/** @endcond */
 };
+
+#ifdef C2PULSE
+#include <ring_buffer_contracts.h>
+#endif
 
 /** @cond INTERNAL_HIDDEN */
 
